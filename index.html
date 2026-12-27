@@ -55,8 +55,8 @@
       <a class="btn" id="go" href="#"><span id="goTxt">Open Sales Reports</span></a>
     </div>
     <div id="wait" hidden><div class="spin"></div><p id="msg" style="text-align:center">Opening Sales Reports…</p></div>
-    <div class="tip" id="tip"><b id="tipH">How you sign in</b> <span id="tipT">Type the e-mail that the administrator registered for you (company, Gmail, Outlook…) and enter the 6-digit code we send to it. No Google account needed.</span></div>
-    <div class="small"><span id="who">For e-mails registered by the administrator.</span><a id="site" href="https://www.inovex-group.com/">inovex-group.com</a></div>
+    <div class="tip" id="tip"><b id="tipH">How you sign in</b> <span id="tipT">Use your INOVEX Hub username and password. You can also still sign in with your registered e-mail and the 6-digit code we send to it.</span></div>
+    <div class="small"><span id="who">For INOVEX staff.</span><a id="site" href="https://www.inovex-group.com/">inovex-group.com</a></div>
   </div>
 </main>
 <footer><span id="foot">© INOVEX Group LLC · Riyadh</span></footer>
@@ -72,8 +72,8 @@
     goTxt: 'فتح تقارير المبيعات',
     msg: 'جارٍ فتح تقارير المبيعات…',
     tipH: 'طريقة الدخول',
-    tipT: 'اكتب البريد الذي سجّله لك المسؤول (بريد الشركة أو Gmail أو Outlook…) وأدخل الرمز المكوّن من 6 أرقام الذي نرسله إليه. لا يلزم حساب Google.',
-    who: 'للبريد المسجل لدى المسؤول.',
+    tipT: 'استخدم اسم المستخدم وكلمة المرور في بوابة إينوفكس. ويمكنك أيضاً الدخول ببريدك المسجل والرمز المكوّن من 6 أرقام الذي نرسله إليه.',
+    who: 'لموظفي إينوفكس.',
     foot: '© مجموعة إينوفكس · الرياض'
   };
   var EN = {}; Object.keys(AR).forEach(function (k) { EN[k] = $(k).innerHTML; });
@@ -88,6 +88,9 @@
   lang(get('sr-portal-lang') || (/^ar/i.test(navigator.language || '') ? 'ar' : 'en'));
   $('lang').onclick = function () { lang(document.documentElement.lang === 'ar' ? 'en' : 'ar'); };
   if (C.website) $('site').href = C.website;
+  /* opened from the INOVEX Hub: hand its one-time ticket on to the portal at once */
+  var tk = /[?&]hubticket=([\w-]{20,200})(?:&|$)/.exec(location.search);
+  if (tk && C.appUrl) { $('choose').hidden = true; $('wait').hidden = false; location.replace(C.appUrl + '?hubticket=' + tk[1]); return; }
   $('go').href = C.appUrl || '#';
   $('go').onclick = function (e) {
     if (!C.appUrl) { e.preventDefault(); return; }
